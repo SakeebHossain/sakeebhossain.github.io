@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23142018'/><rect x='3' y='9' width='4' height='4' fill='%234ea1ff'/><rect x='9' y='3' width='4' height='4' fill='%23ff6b5a'/></svg>">
+  <title>Skirmish</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <header id="topbar">
+    <div class="stat"><span>Ore</span><strong id="ore">0</strong></div>
+    <div class="stat"><span>Workers</span><strong id="workers">0</strong></div>
+    <div class="stat"><span>Army</span><strong id="army">0</strong></div>
+    <div class="stat"><span>Enemy</span><strong id="enemy-base">0</strong></div>
+  </header>
+
+  <p id="hint">Tap Gather to mine ore, then train soldiers and attack.</p>
+
+  <nav id="commands">
+    <button type="button" data-action="workers">Workers</button>
+    <button type="button" data-action="army">Army</button>
+    <button type="button" data-action="gather">Gather</button>
+    <button type="button" data-action="train-worker">Worker <small>50</small></button>
+    <button type="button" data-action="train-soldier">Soldier <small>70</small></button>
+    <button type="button" data-action="barracks">Barracks <small>120</small></button>
+  </nav>
+
+  <div id="overlay">
+    <div class="card">
+      <p class="eyebrow">A tiny real-time strategy game</p>
+      <h1>Skirmish</h1>
+      <p class="blurb">Gather ore, raise an army, and destroy the red base before they destroy yours.</p>
+      <ol>
+        <li>Tap Gather so your workers mine ore.</li>
+        <li>Tap Workers or Army, then tap the ground, a crystal, or an enemy.</li>
+        <li>Build a barracks, train soldiers, and destroy the red base.</li>
+      </ol>
+      <button type="button" id="play">Play</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
