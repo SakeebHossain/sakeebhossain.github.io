@@ -1,0 +1,338 @@
+:root {
+  --navy: #070b1c;
+  --navy-2: #10183a;
+  --pink: #ff3d9a;
+  --lime: #b6ff3a;
+  --gold: #ffd24a;
+  --ice: #9ef0ff;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--navy);
+  color: #f4f7ff;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#app {
+  height: 100dvh;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 61, 154, 0.18), transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgba(182, 255, 58, 0.12), transparent 45%),
+    var(--navy);
+}
+
+#hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 4px;
+  min-height: 40px;
+}
+
+#hud-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#hud-title {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+#hud-score {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#charges {
+  display: flex;
+  gap: 6px;
+}
+
+.charge {
+  width: 28px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid var(--pink);
+  background: transparent;
+  box-shadow: 0 0 8px rgba(255, 61, 154, 0.35);
+}
+
+.charge.on {
+  background: linear-gradient(90deg, var(--pink), var(--gold));
+}
+
+#mute-btn {
+  min-width: 84px;
+  min-height: 44px;
+  border: 2px solid var(--ice);
+  background: var(--navy-2);
+  color: var(--ice);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+#stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 4px 8px;
+}
+
+#overlay {
+  position: absolute;
+  inset: 4px 8px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #070b1c;
+  border: 2px solid #2a3568;
+  border-radius: 12px;
+  padding: 12px;
+  touch-action: pan-y;
+}
+
+#overlay[hidden] {
+  display: none !important;
+}
+
+body.is-menu #game {
+  visibility: hidden;
+}
+
+.ov-title {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-size: clamp(22px, 6vw, 34px);
+  text-align: center;
+}
+
+.ov-sub {
+  margin: 0 0 14px;
+  color: var(--pink);
+  text-align: center;
+  font-size: 15px;
+}
+
+.ov-note {
+  margin: 0 0 12px;
+  color: var(--ice);
+  text-align: center;
+  font-size: 13px;
+}
+
+.ov-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.ov-btn, .ov-game, .ov-back {
+  min-height: 48px;
+  border: 2px solid #33407a;
+  background: #172044;
+  color: #f4f7ff;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 8px 10px;
+}
+
+.ov-btn.on, .ov-game.on {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.ov-back {
+  min-height: 40px;
+  margin-bottom: 10px;
+  background: transparent;
+  color: var(--ice);
+}
+
+.ov-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.ov-game {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+}
+
+.ov-game small {
+  color: var(--pink);
+  font-size: 12px;
+}
+
+.ov-howto {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #f4f7ff;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ov-howto li { margin: 0 0 6px; }
+
+#game {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  background: #050814;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 3px solid #2a3568;
+  box-shadow: 0 0 0 2px #ff3d9a, 0 12px 40px rgba(0, 0, 0, 0.45);
+  touch-action: none;
+}
+
+#controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px 6px;
+}
+
+#dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 58px);
+  grid-template-rows: repeat(3, 58px);
+  gap: 4px;
+}
+
+.pad-gap {
+  display: block;
+}
+
+.pad, #btn-action {
+  border: 0;
+  color: #071018;
+  font-weight: 800;
+  touch-action: none;
+}
+
+.pad {
+  width: 58px;
+  height: 58px;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 14px;
+  background: #d7e4ff;
+  font-size: 18px;
+}
+
+.pad.hot, #btn-action.hot {
+  outline: 3px solid var(--lime);
+  box-shadow: 0 0 16px rgba(182, 255, 58, 0.55);
+}
+
+.pad:active, #btn-action:active {
+  transform: translateY(1px);
+  filter: brightness(0.92);
+}
+
+#btn-action {
+  width: 112px;
+  height: 112px;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe27a, var(--gold) 55%, #d39212);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+#footer {
+  margin: 0;
+  padding: 2px 10px 8px;
+  text-align: center;
+  font-size: 10px;
+  color: rgba(244, 247, 255, 0.55);
+  line-height: 1.3;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  #app {
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  #hud { grid-column: 1 / -1; padding: 4px 10px; }
+  #controls { display: contents; }
+  #dpad {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    justify-self: center;
+    padding: 0 8px;
+    grid-template-columns: repeat(3, 56px);
+    grid-template-rows: repeat(3, 56px);
+  }
+  #stage {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    overflow: hidden;
+  }
+  #overlay { inset: 2px 4px; }
+  #btn-action {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: center;
+    justify-self: center;
+    margin-right: 10px;
+  }
+  #footer { grid-column: 1 / -1; }
+
+  .pad { width: 56px; height: 56px; min-width: 56px; min-height: 56px; }
+  #btn-action { width: 88px; height: 88px; font-size: 13px; }
+}
+
+@media (max-width: 360px) {
+  #dpad {
+    grid-template-columns: repeat(3, 56px);
+    grid-template-rows: repeat(3, 56px);
+  }
+  .pad { width: 56px; height: 56px; }
+  #btn-action { width: 96px; height: 96px; }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Micro Sprint — Five-Second Sports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23070b1c'/><circle cx='8' cy='8' r='5' fill='%23ffd24a'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div id="hud-left">
+        <span id="hud-title">Micro Sprint</span>
+        <span id="hud-score">0</span>
+      </div>
+      <div id="charges" aria-label="Charge bars"></div>
+      <button type="button" id="mute-btn" aria-pressed="false">Sound on</button>
+    </header>
+
+    <div id="stage">
+      <canvas id="game" width="480" height="270" aria-label="Micro Sprint game canvas"></canvas>
+      <div id="overlay" hidden></div>
+    </div>
+
+    <div id="controls" aria-label="On-screen controls">
+      <div id="dpad">
+        <span class="pad-gap" aria-hidden="true"></span>
+        <button type="button" class="pad" data-dir="up" id="btn-up">▲</button>
+        <span class="pad-gap" aria-hidden="true"></span>
+        <button type="button" class="pad" data-dir="left" id="btn-left">◀</button>
+        <span class="pad-gap" aria-hidden="true"></span>
+        <button type="button" class="pad" data-dir="right" id="btn-right">▶</button>
+        <span class="pad-gap" aria-hidden="true"></span>
+        <button type="button" class="pad" data-dir="down" id="btn-down">▼</button>
+        <span class="pad-gap" aria-hidden="true"></span>
+      </div>
+      <button type="button" id="btn-action">ACTION</button>
+    </div>
+
+    <p id="footer">Original fan-made microgame homage. Not affiliated with any publisher.</p>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
