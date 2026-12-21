@@ -1,0 +1,25 @@
+# Local render outputs and downloaded toolchains
+worker/.venv/
+worker/__pycache__/
+**/__pycache__/
+*.pyc
+.tools/
+output/
+/tmp/
+
+# Voice weights are downloaded, not committed (each model is ~60 MB)
+assets/voices/*.onnx
+
+# Next.js
+web/node_modules/
+web/.next/
+web/out/
+web/.env
+web/.env.local
+web/.data/
+
+# Blender backup files
+*.blend1
+
+# OS
+.DS_Store
