@@ -1,28 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Sakeeb Hossain</title>
-        <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-        <!--custom css for some finishing touches-->
-        <link rel="stylesheet" type="text/css" href="assets/css/custom.css">
-    </head>
-    <body>
-        <!-- particles.js container -->
-        <header class="hero">
-            <div id="particles-js"></div>
-            <div class="hero-content">
-                <h1>HELLO!</h1>
-            </div>
-            <a class="game-link" href="games/">Micro Sprint</a>
-        </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sakeeb Hossain</title>
+  <meta name="description" content="Sakeeb Hossain — rotate the cube to Game Play, Memory Card, Calendar, or Options.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><path d='M16 4l10 6v12l-10 6-10-6V10z' fill='none' stroke='%23cfe' stroke-width='1.6'/><path d='M6 10l10 6 10-6M16 16v12' fill='none' stroke='%23fff' stroke-width='1.2' opacity='.7'/></svg>">
+  <link rel="stylesheet" href="assets/css/gamecube.css">
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('gc-booted') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('skip-boot');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.1/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
 
-        <!--loads the particle animation-->
-        <script src="assets/js/particles.min.js"></script>
-        <script src="assets/js/app.js"></script>
-        <!--loads in good ol' jQuery and Bootstrap-->
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-        <script src="assets/js/bootstrap.min.js"></script>
-    </body>
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-word">SAKEEB</div>
+    <div class="boot-skip">Press any key</div>
+  </div>
+
+  <div class="hud" id="hud">
+    <p class="face-name" id="faceName">Menu Selection</p>
+    <p class="hint" id="hint"><span class="stick" aria-hidden="true"></span> Rotate the cube &nbsp;·&nbsp; A to open</p>
+    <div class="touch" id="touch">
+      <button type="button" data-dir="up" aria-label="Rotate up">▲</button>
+      <div>
+        <button type="button" data-dir="left" aria-label="Rotate left">◀</button>
+        <button type="button" data-dir="a" aria-label="Open">A</button>
+        <button type="button" data-dir="right" aria-label="Rotate right">▶</button>
+      </div>
+      <button type="button" data-dir="down" aria-label="Rotate down">▼</button>
+    </div>
+  </div>
+
+  <section class="panel" id="panel" hidden>
+    <div class="panel-card">
+      <header>
+        <p class="kicker" id="panelKicker"></p>
+        <h1 id="panelTitle"></h1>
+        <button type="button" class="back" id="panelBack">B &nbsp; Back</button>
+      </header>
+      <div class="panel-body" id="panelBody"></div>
+    </div>
+  </section>
+
+  <template id="tpl-game">
+    <div class="disc-ring" aria-hidden="true"></div>
+    <h2>Micro Sprint</h2>
+    <p>Five-second sports rounds. Finish the job before the timer runs out.</p>
+    <a class="go" href="games/">Start Game</a>
+  </template>
+
+  <template id="tpl-memory">
+    <p class="lede">Save data — career blocks on this card.</p>
+    <ul class="saves">
+      <li><strong>IBM</strong><span>Back-End Developer · 2019–2023</span><p>Golang/C++ fixes, crash triage for 4,800+ customers, Jenkins work that cut release time in half.</p></li>
+      <li><strong>CIBC</strong><span>Software Developer Intern · 2017</span><p>Faster ATM uptime reports and a dashboard map of faulty machines.</p></li>
+      <li><strong>Ontario MGCS</strong><span>Application Developer Intern · 2016</span><p>JWPlayer upgrade and cross-browser accessibility tests.</p></li>
+      <li><strong>University of Toronto</strong><span>BSc Computer Science · 2014–2019</span><p>Software Engineering stream.</p></li>
+    </ul>
+    <p class="row">
+      <a class="go" href="docs/resume.pdf" target="_blank" rel="noopener">Open Resume</a>
+      <a class="ghost" href="docs/resume.docx">Download .docx</a>
+    </p>
+  </template>
+
+  <template id="tpl-calendar">
+    <p class="clock" id="calClock">00:00</p>
+    <p class="date" id="calDate"></p>
+    <p class="lede">Find me here.</p>
+    <p class="row">
+      <a class="go" href="https://github.com/SakeebHossain" target="_blank" rel="noopener">GitHub</a>
+      <a class="ghost" href="https://www.linkedin.com/in/sakeebhossain" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </template>
+
+  <template id="tpl-options">
+    <div class="opt"><span>Sound</span><button type="button" id="optSound">On</button></div>
+    <div class="opt"><span>Color scheme</span>
+      <div class="schemes" id="optSchemes">
+        <button type="button" data-scheme="indigo" aria-label="Indigo"></button>
+        <button type="button" data-scheme="jet" aria-label="Jet"></button>
+        <button type="button" data-scheme="platinum" aria-label="Platinum"></button>
+        <button type="button" data-scheme="spice" aria-label="Spice"></button>
+        <button type="button" data-scheme="emerald" aria-label="Emerald"></button>
+      </div>
+    </div>
+    <div class="opt"><span>Start-up</span><button type="button" id="optReplay">Replay</button></div>
+  </template>
+
+  <noscript>
+    <nav class="noscript">
+      <a href="games/">Micro Sprint</a> ·
+      <a href="docs/resume.pdf">Resume</a> ·
+      <a href="https://github.com/SakeebHossain">GitHub</a>
+    </nav>
+  </noscript>
+
+  <p class="fine">Fan-made tribute. Not affiliated with or endorsed by Nintendo.</p>
+  <script type="module" src="assets/js/gamecube.js"></script>
+</body>
 </html>

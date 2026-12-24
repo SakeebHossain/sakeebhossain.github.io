@@ -89,7 +89,8 @@ html, body {
   background: linear-gradient(90deg, var(--pink), var(--gold));
 }
 
-#mute-btn {
+#mute-btn,
+#menu-btn {
   min-width: 84px;
   min-height: 44px;
   border: 2px solid var(--ice);
@@ -98,6 +99,14 @@ html, body {
   border-radius: 8px;
   font-weight: 700;
   font-size: 12px;
+}
+
+#menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 0 10px;
 }
 
 #stage {
