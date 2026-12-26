@@ -1,0 +1,70 @@
+{
+  "title": "Coffee Break",
+  "set_id": "office_breakroom",
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "cast": [
+    {
+      "character_id": "char_alice",
+      "rig_asset": "stylized_female_01",
+      "voice_id": "en_US-amy-medium",
+      "spawn_marker": "MARKER_A"
+    },
+    {
+      "character_id": "char_bob",
+      "rig_asset": "stylized_male_01",
+      "voice_id": "en_US-ryan-medium",
+      "spawn_marker": "MARKER_B"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": 1,
+      "camera_preset": "WIDE_ESTABLISHING",
+      "focus_character": "char_alice",
+      "actions": [
+        {
+          "character_id": "char_alice",
+          "animation_clip": "idle_sip_coffee",
+          "emotion": "annoyed",
+          "look_at": "char_bob"
+        },
+        {
+          "character_id": "char_bob",
+          "animation_clip": "idle_neutral",
+          "emotion": "neutral",
+          "look_at": "char_alice"
+        }
+      ],
+      "dialogue": {
+        "speaker_id": "char_alice",
+        "text": "You finished the coffee.",
+        "pause_after_sec": 0.25
+      }
+    },
+    {
+      "shot_id": 2,
+      "camera_preset": "CLOSEUP_B",
+      "focus_character": "char_bob",
+      "actions": [
+        {
+          "character_id": "char_bob",
+          "animation_clip": "talk_gesture_01",
+          "emotion": "happy",
+          "look_at": "char_alice"
+        },
+        {
+          "character_id": "char_alice",
+          "animation_clip": "idle_neutral",
+          "emotion": "annoyed",
+          "look_at": "char_bob"
+        }
+      ],
+      "dialogue": {
+        "speaker_id": "char_bob",
+        "text": "I needed it.",
+        "pause_after_sec": 0.2
+      }
+    }
+  ]
+}
